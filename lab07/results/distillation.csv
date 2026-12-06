@@ -1,0 +1,4 @@
+model,test_acc,params,size_bytes,macs,train_time_s,epochs,latency_b1_ms,latency_b128_ms
+teacher (baseline),0.918,997434,3993414,8355744,,,1.6428,26.444
+student (plain),0.9088,105866,426632,1117056,341.0,10,0.9886,9.73
+student (distilled),0.9087,105866,426680,1117056,466.2,10,0.9769,9.814

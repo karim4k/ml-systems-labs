@@ -1,0 +1,11 @@
+{
+  "model": "baseline (BigCNN)",
+  "test_acc": 0.918,
+  "params": 997434,
+  "size_bytes": 3993414,
+  "macs": 8355744,
+  "train_time_s": 166.2,
+  "epochs": 5,
+  "latency_b1_ms": 0.5214499542489648,
+  "latency_b128_ms": 9.10975009901449
+}
