@@ -1,0 +1,28 @@
+{
+  "rows": 45211,
+  "columns": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "contact",
+    "day",
+    "month",
+    "duration",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome",
+    "y"
+  ],
+  "n_columns": 17,
+  "target_counts": {
+    "no": 39922,
+    "yes": 5289
+  },
+  "positive_rate": 0.117
+}

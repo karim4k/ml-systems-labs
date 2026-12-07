@@ -1,0 +1,54 @@
+{
+  "baseline": {
+    "onnx_file": "baseline.onnx",
+    "onnx_bytes": 3991545,
+    "torch_acc": 0.918,
+    "onnx_acc": 0.918,
+    "max_abs_diff": 9.5367431640625e-06,
+    "argmax_agreement": 1.0,
+    "within_tol": true
+  },
+  "distilled": {
+    "onnx_file": "distilled.onnx",
+    "onnx_bytes": 424958,
+    "torch_acc": 0.9087,
+    "onnx_acc": 0.9087,
+    "max_abs_diff": 7.62939453125e-06,
+    "argmax_agreement": 1.0,
+    "within_tol": true
+  },
+  "latency": {
+    "baseline torch": {
+      "b1": 0.6521,
+      "b1_min": 0.6295,
+      "b1_max": 0.7077,
+      "b128": 9.5063,
+      "b128_min": 9.1748,
+      "b128_max": 9.7061
+    },
+    "baseline onnxruntime": {
+      "b1": 0.094,
+      "b1_min": 0.0918,
+      "b1_max": 0.1126,
+      "b128": 3.2489,
+      "b128_min": 3.2258,
+      "b128_max": 3.6104
+    },
+    "distilled torch": {
+      "b1": 0.3786,
+      "b1_min": 0.3762,
+      "b1_max": 0.4518,
+      "b128": 3.2054,
+      "b128_min": 3.1304,
+      "b128_max": 3.407
+    },
+    "distilled onnxruntime": {
+      "b1": 0.0564,
+      "b1_min": 0.0523,
+      "b1_max": 0.0835,
+      "b128": 0.5197,
+      "b128_min": 0.4606,
+      "b128_max": 0.5627
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "dropped_train_duplicates": 6,
+  "leakage_dropped": [
+    "duration"
+  ],
+  "train": {
+    "rows": 31641,
+    "positive_rate": 0.117,
+    "sha256": "9ec0723bc052abe37a36aea7756fc80ba687c9842c14f8945b1f1f9faf486a8a"
+  },
+  "val": {
+    "rows": 6782,
+    "positive_rate": 0.1169,
+    "sha256": "3518685e68cc37ab9c441a1cc90d9d7d22767ab6c51517bf3068263e0b6b53a0"
+  },
+  "test": {
+    "rows": 6782,
+    "positive_rate": 0.1169,
+    "sha256": "bf07723a48d95a20b8afc29752de62dde745d6f23cfb01f7abd636d9b1217a09"
+  },
+  "n_features_after_encoding": 51
+}

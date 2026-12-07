@@ -1,0 +1,9 @@
+{
+  "fp32": 0.918,
+  "8-bit per-tensor": 0.9178,
+  "8-bit per-channel": 0.918,
+  "4-bit per-tensor": 0.9131,
+  "4-bit per-channel": 0.913,
+  "2-bit per-tensor": 0.1134,
+  "2-bit per-channel": 0.2715
+}

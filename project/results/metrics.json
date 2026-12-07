@@ -1,0 +1,60 @@
+{
+  "dataset": "UCI Bank Marketing (bank-full.csv)",
+  "seed": 42,
+  "split": {
+    "train": {
+      "rows": 31641,
+      "positive_rate": 0.117
+    },
+    "val": {
+      "rows": 6782,
+      "positive_rate": 0.1169
+    },
+    "test": {
+      "rows": 6782,
+      "positive_rate": 0.1169
+    }
+  },
+  "leakage_dropped": [
+    "duration"
+  ],
+  "class_weighting": "balanced (train only)",
+  "threshold_rule": "max F1 on validation",
+  "versions": {
+    "python": "3.11.8",
+    "scikit-learn": "1.5.0"
+  },
+  "random_calling_positive_rate": 0.1169,
+  "models": {
+    "logistic_regression": {
+      "test_pr_auc": 0.3807,
+      "test_roc_auc": 0.7599,
+      "test_f1": 0.4222,
+      "test_precision": 0.3976,
+      "test_recall": 0.4502,
+      "test_accuracy": 0.8559,
+      "threshold": 0.6106,
+      "val_pr_auc": 0.4095,
+      "yes_captured_top20": 0.5296,
+      "lift_top20": 2.65,
+      "size_bytes": 7431,
+      "train_time_s": 0.11,
+      "latency_b1_ms": 1.996
+    },
+    "gradient_boosting": {
+      "test_pr_auc": 0.4335,
+      "test_roc_auc": 0.7959,
+      "test_f1": 0.4728,
+      "test_precision": 0.4449,
+      "test_recall": 0.5044,
+      "test_accuracy": 0.8685,
+      "threshold": 0.6201,
+      "val_pr_auc": 0.4421,
+      "yes_captured_top20": 0.6166,
+      "lift_top20": 3.08,
+      "size_bytes": 359431,
+      "train_time_s": 0.79,
+      "latency_b1_ms": 4.681
+    }
+  }
+}

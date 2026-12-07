@@ -1,0 +1,19 @@
+# Individual project: lead scoring on UCI Bank Marketing (bank-full.csv)
+seed: 42
+data:
+  url: https://archive.ics.uci.edu/static/public/222/bank+marketing.zip
+  raw_dir: data/bank            # under the repo root; data/ is gitignored
+  raw_file: bank-full.csv
+  target: y
+  positive: "yes"
+  leakage_drop: [duration]      # known only after the call ends
+split:                          # stratified, done BEFORE any fitting
+  test: 0.15
+  val: 0.15
+features:
+  numeric: [age, balance, day, campaign, pdays, previous]
+  categorical: [job, marital, education, default, housing, loan, contact, month, poutcome]
+  derived: [contacted_before]   # pdays != -1
+eval:
+  top_frac: 0.20                # lift: share of all "yes" found in the top 20% of scored leads
+  latency_repeats: 100

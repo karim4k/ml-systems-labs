@@ -1,0 +1,124 @@
+{
+  "rows": 45211,
+  "missing_columns": [],
+  "unexpected_columns": [],
+  "dtypes": {
+    "age": "int64",
+    "job": "object",
+    "marital": "object",
+    "education": "object",
+    "default": "object",
+    "balance": "int64",
+    "housing": "object",
+    "loan": "object",
+    "contact": "object",
+    "day": "int64",
+    "month": "object",
+    "duration": "int64",
+    "campaign": "int64",
+    "pdays": "int64",
+    "previous": "int64",
+    "poutcome": "object",
+    "y": "object"
+  },
+  "nan_counts": {},
+  "unknown_counts": {
+    "job": 288,
+    "education": 1857,
+    "contact": 13020,
+    "poutcome": 36959
+  },
+  "range_violations": {
+    "age": 0,
+    "day": 0,
+    "campaign": 0,
+    "pdays": 0,
+    "previous": 0
+  },
+  "category_violations": {
+    "job": [],
+    "marital": [],
+    "education": [],
+    "default": [],
+    "housing": [],
+    "loan": [],
+    "contact": [],
+    "month": [],
+    "poutcome": [],
+    "y": []
+  },
+  "duplicate_rows": 0,
+  "pdays_minus1_share": 0.8174,
+  "numeric_summary": {
+    "age": {
+      "count": 45211.0,
+      "mean": 40.94,
+      "std": 10.62,
+      "min": 18.0,
+      "25%": 33.0,
+      "50%": 39.0,
+      "75%": 48.0,
+      "max": 95.0
+    },
+    "balance": {
+      "count": 45211.0,
+      "mean": 1362.27,
+      "std": 3044.77,
+      "min": -8019.0,
+      "25%": 72.0,
+      "50%": 448.0,
+      "75%": 1428.0,
+      "max": 102127.0
+    },
+    "day": {
+      "count": 45211.0,
+      "mean": 15.81,
+      "std": 8.32,
+      "min": 1.0,
+      "25%": 8.0,
+      "50%": 16.0,
+      "75%": 21.0,
+      "max": 31.0
+    },
+    "duration": {
+      "count": 45211.0,
+      "mean": 258.16,
+      "std": 257.53,
+      "min": 0.0,
+      "25%": 103.0,
+      "50%": 180.0,
+      "75%": 319.0,
+      "max": 4918.0
+    },
+    "campaign": {
+      "count": 45211.0,
+      "mean": 2.76,
+      "std": 3.1,
+      "min": 1.0,
+      "25%": 1.0,
+      "50%": 2.0,
+      "75%": 3.0,
+      "max": 63.0
+    },
+    "pdays": {
+      "count": 45211.0,
+      "mean": 40.2,
+      "std": 100.13,
+      "min": -1.0,
+      "25%": -1.0,
+      "50%": -1.0,
+      "75%": -1.0,
+      "max": 871.0
+    },
+    "previous": {
+      "count": 45211.0,
+      "mean": 0.58,
+      "std": 2.3,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 275.0
+    }
+  }
+}

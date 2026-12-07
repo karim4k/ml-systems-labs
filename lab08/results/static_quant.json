@@ -1,0 +1,80 @@
+{
+  "backend": "fbgemm",
+  "n_calib": 500,
+  "fp32": {
+    "test_acc": 0.918,
+    "size_bytes": 3992952,
+    "b1": 1.6129,
+    "b1_min": 1.5901,
+    "b1_max": 1.6292,
+    "b128": 27.1967,
+    "b128_min": 26.7369,
+    "b128_max": 27.427
+  },
+  "static_random": {
+    "test_acc": 0.9159,
+    "size_bytes": 1014134,
+    "calib_time_s": 0.79,
+    "input_scale": 0.02229510061442852,
+    "input_zero_point": 36,
+    "input_range": [
+      -0.8026,
+      4.8826
+    ],
+    "fc2_out_scale": 0.2996843159198761,
+    "b1": 1.6147,
+    "b1_min": 1.569,
+    "b1_max": 1.6968,
+    "b128": 15.2911,
+    "b128_min": 15.2244,
+    "b128_max": 15.3035
+  },
+  "static_one_class": {
+    "test_acc": 0.917,
+    "size_bytes": 1014134,
+    "calib_time_s": 0.78,
+    "input_scale": 0.02229510061442852,
+    "input_zero_point": 36,
+    "input_range": [
+      -0.8026,
+      4.8826
+    ],
+    "fc2_out_scale": 0.21320290863513947
+  },
+  "static_noise": {
+    "test_acc": 0.9169,
+    "size_bytes": 1014134,
+    "calib_time_s": 0.58,
+    "input_scale": 0.06426329165697098,
+    "input_zero_point": 63,
+    "input_range": [
+      -4.0486,
+      12.3386
+    ],
+    "fc2_out_scale": 0.17699149250984192
+  },
+  "static_blank": {
+    "test_acc": 0.8027,
+    "size_bytes": 1014134,
+    "calib_time_s": 1.16,
+    "input_scale": 0.006379514001309872,
+    "input_zero_point": 127,
+    "input_range": [
+      -0.8102,
+      0.8166
+    ],
+    "fc2_out_scale": 0.04394929111003876
+  },
+  "static_tiny": {
+    "test_acc": 0.9161,
+    "size_bytes": 1014134,
+    "calib_time_s": 0.34,
+    "input_scale": 0.02229510061442852,
+    "input_zero_point": 36,
+    "input_range": [
+      -0.8026,
+      4.8826
+    ],
+    "fc2_out_scale": 0.2711978554725647
+  }
+}
