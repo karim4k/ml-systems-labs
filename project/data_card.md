@@ -1,7 +1,7 @@
 # Data card: UCI Bank Marketing (lead scoring)
 
 - **Source:** UCI Machine Learning Repository, "Bank Marketing" (Moro, Cortez and Rita, 2014), file `bank-full.csv` from `bank.zip`.
-- **License:** <<check on the UCI dataset page and write it here, e.g. CC BY 4.0>>
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0), as stated on the UCI dataset page (doi:10.24432/C5K306).
 - **What a row is:** one client contacted in a phone marketing campaign of a Portuguese bank, May 2008 to November 2010.
 - **Size:** <<rows>> rows, 16 input columns plus the target `y` (subscribed to a term deposit: yes/no). Positive rate <<rate>>.
 - **Missing values:** coded as the category `unknown` (job, education, contact, poutcome), kept as its own category. `pdays = -1` means never contacted before (<<share>> of rows); a derived flag `contacted_before` is added.
