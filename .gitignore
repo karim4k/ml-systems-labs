@@ -4,3 +4,8 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 mlruns/
+
+lab10/logs/requests_load.jsonl
+lab10/logs/*.bak
+lab10/results/raw_*.json
+.pytest_cache/
