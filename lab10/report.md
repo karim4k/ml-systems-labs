@@ -34,7 +34,14 @@ Turn the Fashion-MNIST CNN from Labs 7–9 into a validated FastAPI inference se
 
 Locust in GitHub Actions (Linux runner, 20 s per level):
 
-<<paste the loadtest.md table from the locust-results artifact of run #4>>
+| Users | Requests | Failures | Req/s | p50 (ms) | p95 (ms) | p99 (ms) | Server p50 (ms) | Server p99 (ms) | p50 / offline p50 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 8,139 | 0 | 428.1 | 2.25 | 2.52 | 2.78 | 0.85 | 1.07 | 3.8× |
+| 10 | 9,840 | 0 | 517.5 | 18.66 | 25.58 | 29.02 | 8.89 | 16.05 | 31.9× |
+| 50 | 9,101 | 0 | 478.5 | 101.19 | 133.80 | 163.86 | 26.52 | 56.38 | 173.0× |
+| 100 | 8,659 | 0 | 455.0 | 213.64 | 265.91 | 291.19 | 27.96 | 70.41 | 365.2× |
+
+Raw Locust CSVs and plot: `results/ci_locust/`. Locust on a different machine gave the same picture as the laptop: a ceiling of about 450–520 req/s for one uvicorn worker, and p50 rising roughly linearly with users from 10 on (Little's law: 100 / 455 = 220 ms vs 214 ms measured). At 1 user it was faster than the laptop run (2.25 vs 3.82 ms), probably because Locust's HTTP client is lighter than `requests` and the runner's server-side time was lower (0.85 vs 1.27 ms); I did not test which factor dominates. Client and server shared the runner's CPU in both setups.
 
 Notes: the server CPU column of the laptop run read 0 because of a measurement bug (on Windows the venv `python.exe` is a launcher, and the real server is its child process), so it is left out. The load generator used 33–74% of one core, so the client was not the bottleneck.
 
@@ -46,7 +53,11 @@ Notes: the server CPU column of the laptop run read 0 because of a measurement b
 | #3 | 0470a9c | `regression_margin` set to −0.05 → threshold 0.968 | **failed on purpose**: `test_accuracy_on_fixed_1000`, accuracy 0.927 < 0.968 (the commit message wrongly repeats "restore regression threshold") |
 | #4 | 2e94b4d | margin restored to 0.02 | **passed** (3 min 8 s) |
 
-Screenshots: <<add the passing run #2/#4 and the failing run #3>>
+![CI runs: #2 green, #3 red on purpose, #4 green](results/ci_runs.png)
+
+![Passing run](results/ci_pass.png)
+
+![Deliberately failing run](results/ci_fail.png)
 
 ### Drift demonstration (300 requests per simulated day)
 
