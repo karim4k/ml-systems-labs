@@ -84,6 +84,19 @@ The demo exercised both rules. Day 3 triggered at once through the accuracy rule
 
 Smaller debts: the model artifact is a 3.9 MB binary in Git with no registry or lineage (which data and commit produced it); the reference set and the fixed test set were generated once on the laptop; and the CI pins are copied by hand from the .venv.
 
+## Individual project milestone: deployed prototype
+`project/src/serve.py` serves the lead-scoring gradient-boosting pipeline from Lab 8 (351 KB, test PR-AUC 0.434, lift 3.08 in the top 20%) with the same pattern as this lab. The model is loaded once at startup. Pydantic validates every raw client field: category values, numeric ranges, no missing fields. Unknown fields are rejected, so a request that contains the leaky `duration` field gets a 400. `contacted_before` is derived in the service, and preprocessing runs inside the saved pipeline. `/predict` returns a score and a `call` decision at the max-F1 validation threshold (0.6201). `/predict_batch` ranks up to 1000 leads. Every request is logged.
+
+| Request | Result |
+|---|---|
+| `/health` | 200, gradient_boosting, 351 KB, threshold 0.6201 |
+| New client (never contacted) | score 0.408, call = no, 23.7 ms (first request) |
+| Same client, previous campaign = success | score 0.901, call = yes, 7.5 ms |
+| Request with `duration` | 400 "Extra inputs are not permitted" |
+| Unknown job value | 400, lists the allowed values |
+
+Both requests met the project's budgets (≤ 50 ms, ≤ 5 MB). The scores come from a model trained with balanced class weights, so they rank leads well but are not calibrated probabilities. `project/tests/test_serve.py` adds 9 API tests (all passed). They run locally; the CI workflow runs only `lab10/tests`, and the project tests skip themselves when no trained model is present.
+
 ## Conclusions
 1. **Online latency is dominated by serving overhead and queueing, not by the model.** With one user, the end-to-end p50 was 3.82 ms, 6.5× the 0.585 ms offline model time from Lab 9. Inside the server it was 1.27 ms; the rest is HTTP, JSON parsing of 784 numbers and the client. Throughput reached a ceiling of about 500 requests/s from 10 users on. After that, latency only grew with the queue, as Little's law predicts: 100 users / 464.6 req/s = 215 ms, against a measured p50 of 208 ms. More users or the Lab 9 ORT speed-up would not help much. More uvicorn workers, or batching requests, would.
 2. **Tests in CI catch regressions before deployment.** 33 tests cover schema validation, the API, logging and accuracy. Raising the threshold made CI fail on exactly the regression test (run #3), and restoring it made CI pass again (run #4).
