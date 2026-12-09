@@ -20,15 +20,17 @@ Turn the Fashion-MNIST CNN from Labs 7–9 into a validated FastAPI inference se
 ### Tests
 33 passed locally in about 3 s (Python 3.11.8, Windows).
 
-### Load test (laptop, threaded generator, 1 uvicorn worker, 0 failures in 46,315 requests)
+### Load test (laptop, threaded generator, 1 uvicorn worker, 0 failures in 76,529 requests)
 
 | Users | Requests | Req/s | p50 (ms) | p95 (ms) | p99 (ms) | Server p50 (ms) | Server p99 (ms) | p50 / offline p50 |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 6,768 | 250.7 | 3.82 | 4.70 | 5.75 | 1.27 | 1.98 | 6.5× |
-| 10 | 13,294 | 492.4 | 20.29 | 26.63 | 30.63 | 6.56 | 10.78 | 34.7× |
-| 50 | 13,708 | 507.7 | 96.31 | 135.63 | 154.34 | 10.20 | 28.78 | 164.6× |
-| 100 | 12,545 | 464.6 | 207.79 | 259.79 | 280.34 | 9.85 | 21.36 | 355.2× |
+| 1 | 7,571 | 280.4 | 2.35 | 7.83 | 9.19 | 0.80 | 3.86 | 4.0× |
+| 10 | 22,706 | 841.0 | 11.63 | 15.67 | 28.39 | 3.76 | 15.07 | 19.9× |
+| 50 | 23,974 | 887.9 | 55.52 | 76.36 | 89.88 | 5.57 | 13.96 | 94.9× |
+| 100 | 22,278 | 825.1 | 118.31 | 149.78 | 158.94 | 5.44 | 10.73 | 202.2× |
 | Lab 9 offline (model only, batch 1) | | | 0.585 | 0.674 | 0.707 | | | 1.0× |
+
+This is the second run (10 Dec, about 00:30); its files are in `results/loadtest.*`. A first run on 8 Dec, with the same code and settings, was clearly slower: 1 user p50 3.82 ms, ceiling about 500 req/s, 100 users p50 208 ms (6,768 / 13,294 / 13,708 / 12,545 requests at 250.7 / 492.4 / 507.7 / 464.6 req/s). The difference between the two runs (1.7× in throughput) is larger than any effect inside one run. I did not record why; laptop power state and background load are the likely causes, as in Labs 7–9. The shape is the same in both runs: throughput is flat from 10 users on, and latency grows with the queue.
 
 ![Online latency vs concurrency](results/loadtest.png)
 
@@ -41,9 +43,9 @@ Locust in GitHub Actions (Linux runner, 20 s per level):
 | 50 | 9,101 | 0 | 478.5 | 101.19 | 133.80 | 163.86 | 26.52 | 56.38 | 173.0× |
 | 100 | 8,659 | 0 | 455.0 | 213.64 | 265.91 | 291.19 | 27.96 | 70.41 | 365.2× |
 
-Raw Locust CSVs and plot: `results/ci_locust/`. Locust on a different machine gave the same picture as the laptop: a ceiling of about 450–520 req/s for one uvicorn worker, and p50 rising roughly linearly with users from 10 on (Little's law: 100 / 455 = 220 ms vs 214 ms measured). At 1 user it was faster than the laptop run (2.25 vs 3.82 ms), probably because Locust's HTTP client is lighter than `requests` and the runner's server-side time was lower (0.85 vs 1.27 ms); I did not test which factor dominates. Client and server shared the runner's CPU in both setups.
+Raw Locust CSVs: `results/locust_u*.csv`. Locust on a different machine gave the same picture as the laptop: a throughput ceiling for one uvicorn worker (about 450–520 req/s here), and p50 rising roughly linearly with users from 10 on (Little's law: 100 / 455 = 220 ms vs 214 ms measured). At 1 user it matched the laptop's second run (2.25 vs 2.35 ms p50). The runner's ceiling (about 450–520 req/s) was close to the laptop's first run and below its second. Client and server shared the runner's CPU in both setups.
 
-Notes: the server CPU column of the laptop run read 0 because of a measurement bug (on Windows the venv `python.exe` is a launcher, and the real server is its child process), so it is left out. The load generator used 33–74% of one core, so the client was not the bottleneck.
+Notes: the server CPU column of the laptop runs read 0 because of a measurement bug (on Windows the venv `python.exe` is a launcher, and the real server is its child process), so it is left out. The load generator used 28–74% of one core, so the client was not the bottleneck.
 
 ### CI
 | Run | Commit | Change | Result |
@@ -109,8 +111,8 @@ Smaller debts: the model artifact is a 3.9 MB binary in Git with no registry or 
 Both requests met the project's budgets (≤ 50 ms, ≤ 5 MB). The scores come from a model trained with balanced class weights, so they rank leads well but are not calibrated probabilities. `project/tests/test_serve.py` adds 9 API tests (all passed). They run locally; the CI workflow runs only `lab10/tests`, and the project tests skip themselves when no trained model is present.
 
 ## Conclusions
-1. **Online latency is dominated by serving overhead and queueing, not by the model.** With one user, the end-to-end p50 was 3.82 ms, 6.5× the 0.585 ms offline model time from Lab 9. Inside the server it was 1.27 ms; the rest is HTTP, JSON parsing of 784 numbers and the client. Throughput reached a ceiling of about 500 requests/s from 10 users on. After that, latency only grew with the queue, as Little's law predicts: 100 users / 464.6 req/s = 215 ms, against a measured p50 of 208 ms. More users or the Lab 9 ORT speed-up would not help much. More uvicorn workers, or batching requests, would.
+1. **Online latency is dominated by serving overhead and queueing, not by the model.** With one user, the end-to-end p50 was 2.35 ms, 4× the 0.585 ms offline model time from Lab 9 (3.82 ms, 6.5×, in the first run). Inside the server it was 0.80 ms; the rest is HTTP, JSON parsing of 784 numbers and the client. Throughput reached a ceiling from 10 users on (about 840–890 req/s in the second run, about 500 in the first and in CI). After that, latency only grew with the queue, as Little's law predicts: 100 users / 825.1 req/s = 121 ms, against a measured p50 of 118 ms. A faster model (for example the Lab 9 ORT speed-up) would barely help at high load. More uvicorn workers, or batching requests, would.
 2. **Tests in CI catch regressions before deployment.** 33 tests cover schema validation, the API, logging and accuracy. Raising the threshold made CI fail on exactly the regression test (run #3), and restoring it made CI pass again (run #4).
 3. **Statistical drift and harmful drift are not the same thing.** The KS + PSI check detected both simulated shifts within one day, with p-values below 1e-6, and gave no false alarm on normal days. But only the lighting change hurt accuracy (0.743); the dimmer camera did not (0.930–0.937). The retraining policy therefore combines a persistence rule for drift with a labelled-accuracy rule.
 
-Limitations: one run per level on one laptop, a 1-worker server, a client on the same machine as the server, and simulated drift instead of real production traffic.
+Limitations: two runs per level on one laptop, with a large difference between them, a 1-worker server, a client on the same machine as the server, and simulated drift instead of real production traffic.
